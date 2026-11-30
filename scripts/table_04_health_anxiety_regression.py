@@ -1,0 +1,17 @@
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+
+from analysis import ess
+from analysis.output import write_table
+
+
+def main(*, compact=False):
+    write_table(ess.regression()[0], "table_04_health_anxiety_regression.csv", compact=compact)
+
+
+if __name__ == '__main__':
+    main()
